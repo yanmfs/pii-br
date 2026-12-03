@@ -39,6 +39,17 @@ export function isValidPis(value: string): boolean {
   return (dv >= 10 ? 0 : dv) === nums[10];
 }
 
+// RENAVAM (DETRAN): 11 digits. The last one is the check digit: the first 10 digits, taken from
+// the right, are weighted 2 to 9 and then 2 and 3, and (sum * 10) mod 11 gives the digit (10 becomes 0).
+export function isValidRenavam(value: string): boolean {
+  const d = digitsOf(value);
+  if (d.length !== 11) return false;
+  const nums = [...d].map(Number);
+  const sum = weighted(nums.slice(0, 10), [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  const dv = (sum * 10) % 11;
+  return (dv === 10 ? 0 : dv) === nums[10];
+}
+
 export function isValidCns(value: string): boolean {
   const d = digitsOf(value);
   if (d.length !== 15) return false;

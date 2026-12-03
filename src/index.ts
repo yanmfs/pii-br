@@ -14,6 +14,7 @@ export {
   isValidIban,
   isValidNfeKey,
   isValidPis,
+  isValidRenavam,
   isValidTracking,
   passesLuhn,
 } from "./validate.js";

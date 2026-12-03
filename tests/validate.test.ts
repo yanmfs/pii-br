@@ -6,9 +6,10 @@ import {
   isValidCpf,
   isValidDdd,
   isValidPis,
+  isValidRenavam,
   passesLuhn,
 } from "../src/validate.js";
-import { makeCard, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
+import { makeCard, makeCnpj, makeCns, makeCpf, makePis, makeRenavam } from "./helpers/generate.js";
 
 describe("isValidCpf", () => {
   it("accepts the documented test value, with and without punctuation", () => {
@@ -68,6 +69,26 @@ describe("isValidPis and isValidCns", () => {
     const wrong = pis.slice(0, 10) + ((Number(pis[10]) + 1) % 10);
     expect(isValidPis(wrong)).toBe(false);
     expect(isValidCns("123456789012345")).toBe(false);
+  });
+});
+
+describe("isValidRenavam", () => {
+  it("accepts generated values", () => {
+    for (let seed = 1; seed <= 20; seed++) expect(isValidRenavam(makeRenavam(seed))).toBe(true);
+  });
+
+  it("accepts a check digit of 0 that comes from a remainder of 10", () => {
+    // Weighted sum times 10 leaves a remainder of 10 here, which the rule turns into 0.
+    expect(isValidRenavam("00000000060")).toBe(true);
+    expect(isValidRenavam("00000000061")).toBe(false);
+  });
+
+  it("rejects altered values and wrong lengths", () => {
+    const renavam = makeRenavam(3);
+    const wrong = renavam.slice(0, 10) + ((Number(renavam[10]) + 1) % 10);
+    expect(isValidRenavam(wrong)).toBe(false);
+    expect(isValidRenavam("1234567890")).toBe(false);
+    expect(isValidRenavam("123456789012")).toBe(false);
   });
 });
 
