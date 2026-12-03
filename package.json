@@ -1,6 +1,6 @@
 {
   "name": "pii-br",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds and hides Brazilian personal data in text: CPF, CNPJ, Pix, boleto, phone, card, address and more. Checks the check digits. No dependencies.",
   "keywords": [
     "pii",
