@@ -9,6 +9,7 @@ export {
   isValidBoleto,
   isValidCnpj,
   isValidCns,
+  isValidCnh,
   isValidCpf,
   isValidDdd,
   isValidIban,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isValidCpf, maskValue, scanLines, type LineFinding, type PiiType } from "../src/index.js";
-import { makeCard, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
+import { makeCard, makeCnh, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
 
 // OCR mode, as SafeShot reads screenshots; plain text has its own tests in find.test.ts.
 const run = (lines: string[]) => scanLines(lines, { ocr: true });
@@ -314,6 +314,15 @@ describe("confidence", () => {
 
   it("marks a card ending hint as medium", () => {
     expect(first(["cartão final 1234"], "card").confidence).toBe("medium");
+  });
+
+  it("downgrades a CNH that fails the check digits", () => {
+    expect(first([`CNH ${makeCnh(4)}`], "document").confidence).toBe("high");
+    expect(first(["CNH 12345678901"], "document").confidence).toBe("medium");
+  });
+
+  it("keeps a valid CPF next to the word CNH as a cpf", () => {
+    expect(first([`CNH ${cpf1}`], "cpf").confidence).toBe("high");
   });
 
   it("downgrades PIS and CNS that fail validation", () => {

@@ -136,7 +136,7 @@ Os valores aparecem mascarados. O comando sai com 1 quando encontra algo, então
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
 | `cpf`        | CPF com e sem pontos, e o CPF meio escondido dos comprovantes (`***.456.789-**`)                                                  | dígitos verificadores   |
 | `cnpj`       | CNPJ numérico e o alfanumérico                                                                                                    | dígitos verificadores   |
-| `document`   | RG, CNH, título de eleitor, passaporte, PIS, NIS, CNS, CTPS, RENAVAM, chassi, SSN… perto do rótulo                                | PIS e CNS pelos dígitos |
+| `document`   | RG, CNH, título de eleitor, passaporte, PIS, NIS, CNS, CTPS, RENAVAM, chassi, SSN… perto do rótulo                                | PIS, CNS e CNH pelos dígitos |
 | `phone`      | celular e fixo, com ou sem DDD e +55, e números internacionais                                                                    | DDD existente           |
 | `email`      | e-mail                                                                                                                            |                         |
 | `cep`        | CEP                                                                                                                               |                         |

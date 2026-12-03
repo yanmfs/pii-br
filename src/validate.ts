@@ -31,6 +31,26 @@ export function isValidCnpj(value: string): boolean {
   return first === nums[12] && second === nums[13];
 }
 
+// CNH registration number (Denatran): 9 digits and 2 check digits. The first weights the 9 digits
+// by 9 down to 1 (mod 11, 10 or more gives 0 and carries a discount of 2). The second weights them
+// by 1 to 9 (mod 11), subtracts that discount, and also wraps below 0 and above 9.
+export function isValidCnh(value: string): boolean {
+  const d = digitsOf(value);
+  if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+  const nums = [...d].map(Number);
+  const head = nums.slice(0, 9);
+  let first = weighted(head, [9, 8, 7, 6, 5, 4, 3, 2, 1]) % 11;
+  let discount = 0;
+  if (first >= 10) {
+    first = 0;
+    discount = 2;
+  }
+  let second = (weighted(head, [1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11) - discount;
+  if (second < 0) second += 11;
+  if (second >= 10) second = 0;
+  return first === nums[9] && second === nums[10];
+}
+
 export function isValidPis(value: string): boolean {
   const d = digitsOf(value);
   if (d.length !== 11) return false;

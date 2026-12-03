@@ -50,6 +50,20 @@ export function makePis(seed: number): string {
   return [...nums, dv >= 10 ? 0 : dv].join("");
 }
 
+export function makeCnh(seed: number): string {
+  const nums = digits(rng(seed), 9);
+  let first = nums.reduce((a, d, i) => a + d * (9 - i), 0) % 11;
+  let discount = 0;
+  if (first >= 10) {
+    first = 0;
+    discount = 2;
+  }
+  let second = (nums.reduce((a, d, i) => a + d * (i + 1), 0) % 11) - discount;
+  if (second < 0) second += 11;
+  if (second >= 10) second = 0;
+  return [...nums, first, second].join("");
+}
+
 export function makeCns(seed: number): string {
   const next = rng(seed);
   for (;;) {
