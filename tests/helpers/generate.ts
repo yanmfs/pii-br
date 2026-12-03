@@ -50,6 +50,13 @@ export function makePis(seed: number): string {
   return [...nums, dv >= 10 ? 0 : dv].join("");
 }
 
+export function makeRenavam(seed: number): string {
+  const nums = digits(rng(seed), 10);
+  const sum = nums.reduce((a, d, i) => a + d * [3, 2, 9, 8, 7, 6, 5, 4, 3, 2][i]!, 0);
+  const dv = (sum * 10) % 11;
+  return [...nums, dv === 10 ? 0 : dv].join("");
+}
+
 export function makeCns(seed: number): string {
   const next = rng(seed);
   for (;;) {
