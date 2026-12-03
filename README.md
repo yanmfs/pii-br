@@ -109,7 +109,7 @@ Também: `isValidPis`, `isValidCns`, `isValidDdd`, `isValidBoleto`, `isValidNfeK
 
 ### Linha por linha
 
-`scanLines` recebe as linhas já separadas e devolve as posições por linha. Serve para texto de OCR, em que cada linha tem seu lugar na imagem; os detectores vieram do [SafeShot](https://github.com/yanmfs/SafeShot), que cobre dados pessoais em prints.
+`scanLines` recebe as linhas já separadas e devolve as posições por linha. Serve para texto de OCR, em que cada linha tem seu lugar na imagem. É o que o [SafeShot](https://github.com/yanmfs/SafeShot) usa para cobrir dados pessoais em prints: ele liga cada achado à caixa da palavra na imagem.
 
 ```js
 import { scanLines } from "pii-br";

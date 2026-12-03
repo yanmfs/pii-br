@@ -109,7 +109,7 @@ Also: `isValidPis`, `isValidCns`, `isValidDdd`, `isValidBoleto`, `isValidNfeKey`
 
 ### Line by line
 
-`scanLines` takes lines already split and returns positions per line. It suits OCR text, where each line has its place in the image; the detectors came from [SafeShot](https://github.com/yanmfs/SafeShot), which covers personal data in screenshots.
+`scanLines` takes lines already split and returns positions per line. It suits OCR text, where each line has its place in the image. [SafeShot](https://github.com/yanmfs/SafeShot) uses it to cover personal data in screenshots: it ties each finding to the box of the word in the picture.
 
 ```js
 import { scanLines } from "pii-br";
