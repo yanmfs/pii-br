@@ -4,6 +4,7 @@ import {
   isValidBoleto,
   isValidCnpj,
   isValidCns,
+  isValidCnh,
   isValidCpf,
   isValidDdd,
   isValidIban,
@@ -86,6 +87,7 @@ export const cnpj: Detector = ({ text, norm }) => {
 const DOC_KEYWORDS =
   /\b(?:rg|identidade|registro geral|cnh|habilitacao|titulo de eleitor|passaporte|passport|matricula|nis|pis|pasep|nit|cns|cartao sus|cartao do sus|ctps|carteira de trabalho|renavam|chassi|vin|documento|ssn|social security|dni|cuit|cuil|cedula|nif|niss|cartao de cidadao)\b/;
 const PIS_FAMILY = /\b(?:pis|pasep|nit|nis)\b/;
+const CNH_KEYWORD = /\b(?:cnh|habilitacao)\b/;
 const CNS_FAMILY = /\b(?:cns|cartao sus|cartao do sus)\b/;
 const VIN_KEYWORD = /\b(?:chassi|vin)\b/;
 // A chassis number has 17 characters, mixes letters and digits and never uses I, O or Q.
@@ -108,6 +110,8 @@ export const document: Detector = (ctx, all) => {
     const digits = digitsOnly(m[0]);
     let confidence: Confidence = "high";
     if (PIS_FAMILY.test(context) && digits.length === 11 && !isValidPis(digits))
+      confidence = "medium";
+    if (CNH_KEYWORD.test(context) && digits.length === 11 && !isValidCnh(digits))
       confidence = "medium";
     if (CNS_FAMILY.test(context) && digits.length === 15 && !isValidCns(digits))
       confidence = "medium";

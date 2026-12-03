@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   entropy,
+  isValidCnh,
   isValidCnpj,
   isValidCns,
   isValidCpf,
@@ -8,7 +9,7 @@ import {
   isValidPis,
   passesLuhn,
 } from "../src/validate.js";
-import { makeCard, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
+import { makeCard, makeCnh, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
 
 describe("isValidCpf", () => {
   it("accepts the documented test value, with and without punctuation", () => {
@@ -68,6 +69,20 @@ describe("isValidPis and isValidCns", () => {
     const wrong = pis.slice(0, 10) + ((Number(pis[10]) + 1) % 10);
     expect(isValidPis(wrong)).toBe(false);
     expect(isValidCns("123456789012345")).toBe(false);
+  });
+});
+
+describe("isValidCnh", () => {
+  it("accepts generated values", () => {
+    for (let seed = 1; seed <= 200; seed++) expect(isValidCnh(makeCnh(seed))).toBe(true);
+  });
+
+  it("rejects altered values, repeated digits and wrong lengths", () => {
+    const cnh = makeCnh(3);
+    const wrong = cnh.slice(0, 10) + ((Number(cnh[10]) + 1) % 10);
+    expect(isValidCnh(wrong)).toBe(false);
+    expect(isValidCnh("00000000000")).toBe(false);
+    expect(isValidCnh("1234567890")).toBe(false);
   });
 });
 
