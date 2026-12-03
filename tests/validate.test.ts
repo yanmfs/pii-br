@@ -6,9 +6,10 @@ import {
   isValidCpf,
   isValidDdd,
   isValidPis,
+  isValidTituloEleitor,
   passesLuhn,
 } from "../src/validate.js";
-import { makeCard, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
+import { makeCard, makeCnpj, makeCns, makeCpf, makePis, makeTitulo } from "./helpers/generate.js";
 
 describe("isValidCpf", () => {
   it("accepts the documented test value, with and without punctuation", () => {
@@ -68,6 +69,26 @@ describe("isValidPis and isValidCns", () => {
     const wrong = pis.slice(0, 10) + ((Number(pis[10]) + 1) % 10);
     expect(isValidPis(wrong)).toBe(false);
     expect(isValidCns("123456789012345")).toBe(false);
+  });
+});
+
+describe("isValidTituloEleitor", () => {
+  it("accepts generated values for every state, including SP and MG", () => {
+    for (let seed = 1; seed <= 56; seed++) {
+      expect(isValidTituloEleitor(makeTitulo(seed))).toBe(true);
+    }
+    for (let seed = 1; seed <= 40; seed++) {
+      expect(isValidTituloEleitor(makeTitulo(seed, 1))).toBe(true);
+      expect(isValidTituloEleitor(makeTitulo(seed, 2))).toBe(true);
+    }
+  });
+
+  it("rejects altered values, unknown states and wrong lengths", () => {
+    const titulo = makeTitulo(3, 5);
+    const wrong = titulo.slice(0, 11) + ((Number(titulo[11]) + 1) % 10);
+    expect(isValidTituloEleitor(wrong)).toBe(false);
+    expect(isValidTituloEleitor("12345678" + "29" + "00")).toBe(false);
+    expect(isValidTituloEleitor("1234567890")).toBe(false);
   });
 });
 

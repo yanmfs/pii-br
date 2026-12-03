@@ -136,7 +136,7 @@ Values are shown masked. The command exits with 1 when it finds something, so it
 | ------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `cpf`        | CPF with and without dots, and the half-hidden CPF on receipts (`***.456.789-**`)                                 | check digits                |
 | `cnpj`       | numeric and alphanumeric CNPJ                                                                                     | check digits                |
-| `document`   | RG, CNH, voter ID, passport, PIS, NIS, CNS, CTPS, RENAVAM, VIN, SSN… near their label                             | PIS and CNS by their digits |
+| `document`   | RG, CNH, voter ID, passport, PIS, NIS, CNS, CTPS, RENAVAM, VIN, SSN… near their label                             | PIS, CNS and voter ID by their digits |
 | `phone`      | mobile and landline, with or without area code and +55, and international numbers                                 | known area code             |
 | `email`      | e-mail                                                                                                            |                             |
 | `cep`        | postal code                                                                                                       |                             |

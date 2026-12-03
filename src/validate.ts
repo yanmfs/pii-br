@@ -39,6 +39,23 @@ export function isValidPis(value: string): boolean {
   return (dv >= 10 ? 0 : dv) === nums[10];
 }
 
+// Título de eleitor (TSE): 8 digits of sequence, 2 of the state (01 to 28) and 2 check digits.
+// The first one weights the sequence by 2 to 9, the second weights the two state digits and the
+// first check digit by 7, 8 and 9, both modulo 11. A remainder of 10 gives 0, and for SP (01) and
+// MG (02) a result of 0 becomes 1.
+export function isValidTituloEleitor(value: string): boolean {
+  const d = digitsOf(value);
+  if (d.length !== 12) return false;
+  const nums = [...d].map(Number);
+  const uf = nums[8]! * 10 + nums[9]!;
+  if (uf < 1 || uf > 28) return false;
+  const special = uf <= 2;
+  const fix = (rest: number) => (rest === 10 ? 0 : rest === 0 && special ? 1 : rest);
+  const first = fix(weighted(nums.slice(0, 8), [2, 3, 4, 5, 6, 7, 8, 9]) % 11);
+  const second = fix(weighted([nums[8]!, nums[9]!, first], [7, 8, 9]) % 11);
+  return first === nums[10] && second === nums[11];
+}
+
 export function isValidCns(value: string): boolean {
   const d = digitsOf(value);
   if (d.length !== 15) return false;

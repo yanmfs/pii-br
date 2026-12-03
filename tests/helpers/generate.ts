@@ -50,6 +50,16 @@ export function makePis(seed: number): string {
   return [...nums, dv >= 10 ? 0 : dv].join("");
 }
 
+export function makeTitulo(seed: number, uf = 1 + (seed % 28)): string {
+  const nums = digits(rng(seed), 8);
+  const special = uf <= 2;
+  const fix = (rest: number) => (rest === 10 ? 0 : rest === 0 && special ? 1 : rest);
+  const first = fix(nums.reduce((a, d, i) => a + d * (i + 2), 0) % 11);
+  const ufDigits = [Math.floor(uf / 10), uf % 10];
+  const second = fix((ufDigits[0]! * 7 + ufDigits[1]! * 8 + first * 9) % 11);
+  return [...nums, ...ufDigits, first, second].join("");
+}
+
 export function makeCns(seed: number): string {
   const next = rng(seed);
   for (;;) {
