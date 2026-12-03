@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isValidCpf, maskValue, scanLines, type LineFinding, type PiiType } from "../src/index.js";
-import { makeCard, makeCnpj, makeCns, makeCpf, makePis } from "./helpers/generate.js";
+import { makeCard, makeCnpj, makeCns, makeCpf, makePis, makeRenavam } from "./helpers/generate.js";
 
 // OCR mode, as SafeShot reads screenshots; plain text has its own tests in find.test.ts.
 const run = (lines: string[]) => scanLines(lines, { ocr: true });
@@ -320,6 +320,11 @@ describe("confidence", () => {
     expect(first([`PIS ${makePis(4)}`], "document").confidence).toBe("high");
     expect(first(["PIS 12345678901"], "document").confidence).toBe("medium");
     expect(first([`CNS ${makeCns(4)}`], "document").confidence).toBe("high");
+  });
+
+  it("downgrades a RENAVAM that fails the check digit", () => {
+    expect(first([`RENAVAM ${makeRenavam(4)}`], "document").confidence).toBe("high");
+    expect(first(["RENAVAM 12345678901"], "document").confidence).toBe("medium");
   });
 });
 
