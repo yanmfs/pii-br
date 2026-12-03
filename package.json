@@ -1,0 +1,69 @@
+{
+  "name": "pii-br",
+  "version": "0.1.0",
+  "description": "Finds and hides Brazilian personal data in text: CPF, CNPJ, Pix, boleto, phone, card, address and more. Checks the check digits. No dependencies.",
+  "keywords": [
+    "pii",
+    "lgpd",
+    "cpf",
+    "cnpj",
+    "pix",
+    "boleto",
+    "redact",
+    "redaction",
+    "anonymization",
+    "privacy",
+    "logs",
+    "brasil",
+    "brazil",
+    "dados-pessoais"
+  ],
+  "license": "MIT",
+  "author": "Yan Suzano",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yanmfs/pii-br.git"
+  },
+  "homepage": "https://github.com/yanmfs/pii-br#readme",
+  "bugs": "https://github.com/yanmfs/pii-br/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pii-br": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "prepublishOnly": "pnpm check && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
